@@ -1,9 +1,11 @@
 using BudgetApp.Models.ViewModels;
 using BudgetApp.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BudgetApp.Controllers;
 
+[Authorize]
 public class CategoryController : Controller
 {
     private readonly ICategoryService _categoryService;
@@ -19,10 +21,7 @@ public class CategoryController : Controller
     public async Task<IActionResult> Index(int? pageNumber = 1)
     {
         var categories = await _categoryService.GetAllCategoriesAsync();
-        var categoryVm = new TransactionCategoryViewModel
-        {
-            Categories = categories
-        };
+        var categoryVm = new TransactionCategoryViewModel { Categories = categories };
         categoryVm.SetCategories(categories);
 
         var pageSize = 7;
@@ -84,14 +83,19 @@ public class CategoryController : Controller
         [Bind("CategoryId,Type")] CategoryViewModel categoryVm
     )
     {
-        if (!ModelState.IsValid) return PartialView("_EditCategoryModalPartial", categoryVm);
+        if (!ModelState.IsValid)
+            return PartialView("_EditCategoryModalPartial", categoryVm);
 
         var categoryToUpdate = await _categoryService.GetCategoryByIdAsync(id);
         categoryToUpdate.Type = categoryVm.Type;
 
         await _categoryService.UpdateCategoryAsync(id);
 
-        return CreatedAtAction(nameof(Index), new { id = categoryToUpdate.CategoryId }, categoryToUpdate);
+        return CreatedAtAction(
+            nameof(Index),
+            new { id = categoryToUpdate.CategoryId },
+            categoryToUpdate
+        );
     }
 
     // GET: Category/Delete/5
