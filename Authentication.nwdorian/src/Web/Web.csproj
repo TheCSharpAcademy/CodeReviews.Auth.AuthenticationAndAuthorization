@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" PrivateAssets="all" />
+        <PackageReference Include="Serilog.AspNetCore" />
+        <PackageReference Include="Serilog.Sinks.Console" />
+        <PackageReference Include="Serilog.Sinks.MSSqlServer" />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+        <Folder Include="Constants\" />
+        <Folder Include="Extensions\" />
+        <Folder Include="Models\Movies\" />
+        <Folder Include="Models\Movies\Extensions\" />
+        <Folder Include="Models\Movies\Items\" />
+        <Folder Include="Models\Movies\Requests\" />
+        <Folder Include="Models\Shared\" />
+    </ItemGroup>
+</Project>
