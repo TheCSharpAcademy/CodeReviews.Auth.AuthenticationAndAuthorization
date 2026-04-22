@@ -50,7 +50,7 @@ This will start:
 
 ### 3. Run Locally (Without Docker)
 
-1. Update the connection string in `src/Web/appsettings.json`:
+1. Update the connection string in `src/Web/appsettings.Development.json`:
 
    ```json
    "ConnectionStrings": {
@@ -124,6 +124,14 @@ dotnet test
 ## Docker Development
 
 ### Development Environment
+
+Update the connection string in `src/Web/appsettings.Development.json`:
+
+   ```json
+   "ConnectionStrings": {
+        "Default": "Server=localhost,1433;Database=movieboom;User Id=sa;Password=Password123;Encrypt=false;TrustServerCertificate=true"
+   }
+   ```
 
 ```bash
 # Start external services with development configuration
